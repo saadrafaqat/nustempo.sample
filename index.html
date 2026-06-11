@@ -1,0 +1,1960 @@
+<!DOCTYPE html>
+<html lang="en">
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3783bac929334b3eac2b0e9e69617817"}'></script>
+<head>
+    <link rel="apple-touch-icon" href="icon.png">
+    <link rel="icon" href="icon.png" type="image/png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NUST Computer Based Entry Test (CBNET)</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <script src="questions.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0e1a;
+            --bg-secondary: #111827;
+            --bg-card: #161d2e;
+            --bg-card2: #1a2235;
+            --accent-cyan: #00d4ff;
+            --accent-violet: #7c3aed;
+            --accent-green: #10b981;
+            --accent-red: #ef4444;
+            --accent-amber: #f59e0b;
+            --accent-blue: #3b82f6;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border: #1e293b;
+            --border-glow: rgba(0,212,255,0.3);
+            --glass: rgba(255,255,255,0.03);
+            --shadow-cyan: 0 0 30px rgba(0,212,255,0.15);
+            --shadow-violet: 0 0 30px rgba(124,58,237,0.2);
+            --gradient-main: linear-gradient(135deg, #0a0e1a 0%, #111827 50%, #0f172a 100%);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            user-select: none;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.88); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes glowPulse {
+            0%, 100% { box-shadow: 0 0 10px rgba(0,212,255,0.3), 0 0 30px rgba(0,212,255,0.1); }
+            50% { box-shadow: 0 0 20px rgba(0,212,255,0.6), 0 0 60px rgba(0,212,255,0.2); }
+        }
+        @keyframes scanline {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100vh); }
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        @keyframes orbitSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes floatUp {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        @keyframes gridMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 40px 40px; }
+        }
+        @keyframes confettiFall {
+            0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.08); }
+            70% { transform: scale(0.94); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        @keyframes scoreCount {
+            from { transform: scale(0.4); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        @keyframes borderRun {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 200% 0%; }
+        }
+        @keyframes pulse-dot {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.4); opacity: 0.7; }
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+
+        /* ===== BACKGROUND GRID ===== */
+        .bg-grid {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image:
+                linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            animation: gridMove 8s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bg-orb-1 {
+            position: fixed; width: 600px; height: 600px;
+            border-radius: 50%; pointer-events: none; z-index: 0;
+            background: radial-gradient(circle, rgba(124,58,237,0.08) 0%, transparent 70%);
+            top: -200px; right: -200px;
+        }
+        .bg-orb-2 {
+            position: fixed; width: 500px; height: 500px;
+            border-radius: 50%; pointer-events: none; z-index: 0;
+            background: radial-gradient(circle, rgba(0,212,255,0.06) 0%, transparent 70%);
+            bottom: -150px; left: -150px;
+        }
+
+        /* ===== COMMON CARD STYLES ===== */
+        .glass-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(0,212,255,0.12);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(0,212,255,0.5), transparent);
+        }
+
+        /* ===== STATUS BADGE ===== */
+        .status-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(16,185,129,0.1);
+            border: 1px solid rgba(16,185,129,0.3);
+            color: var(--accent-green);
+            font-size: 10px; font-weight: 700;
+            padding: 6px 14px; border-radius: 50px;
+            text-transform: uppercase; letter-spacing: 1.5px;
+            margin-bottom: 20px;
+        }
+        .pulse-dot {
+            width: 7px; height: 7px;
+            background: var(--accent-green);
+            border-radius: 50%;
+            animation: pulse-dot 1.5s infinite;
+            box-shadow: 0 0 8px var(--accent-green);
+        }
+
+        /* ===== LOGIN SCREEN ===== */
+        .login-screen {
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            min-height: 100vh; padding: 20px;
+            position: relative;
+        }
+
+        .login-container {
+            width: 100%; max-width: 460px;
+            padding: 40px 36px;
+            animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .login-logo-area {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .login-logo-icon {
+            width: 72px; height: 72px;
+            background: linear-gradient(135deg, var(--accent-violet), var(--accent-cyan));
+            border-radius: 20px;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 32px;
+            margin-bottom: 16px;
+            box-shadow: 0 0 40px rgba(124,58,237,0.4), 0 0 80px rgba(0,212,255,0.1);
+            animation: floatUp 3s ease-in-out infinite;
+        }
+
+        .login-title {
+            font-size: 26px; font-weight: 900;
+            background: linear-gradient(135deg, #fff 0%, var(--accent-cyan) 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+            margin-bottom: 6px;
+        }
+
+        .login-subtitle {
+            font-size: 11px; font-weight: 600;
+            color: var(--accent-red);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* ===== FORM ELEMENTS ===== */
+        .form-group { margin-bottom: 18px; }
+
+        .form-group label {
+            display: block;
+            font-size: 10px; font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase; letter-spacing: 1.5px;
+            margin-bottom: 8px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 13px 16px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-size: 14px; font-weight: 500;
+            color: var(--text-primary);
+            outline: none;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .form-group input::placeholder { color: var(--text-muted); }
+
+        .form-group input:focus {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 0 3px rgba(0,212,255,0.1), 0 0 20px rgba(0,212,255,0.1);
+            background: rgba(0,212,255,0.03);
+        }
+
+        .password-wrapper { position: relative; display: flex; align-items: center; }
+        .password-wrapper input { padding-right: 70px; }
+
+        .toggle-password-btn {
+            position: absolute; right: 10px;
+            background: rgba(0,212,255,0.1);
+            border: 1px solid rgba(0,212,255,0.2);
+            color: var(--accent-cyan);
+            font-size: 9px; font-weight: 800;
+            padding: 4px 10px; cursor: pointer;
+            border-radius: 6px; text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.2s;
+        }
+        .toggle-password-btn:hover {
+            background: rgba(0,212,255,0.2);
+        }
+
+        /* ===== PRIMARY BUTTON ===== */
+        .btn-primary {
+            width: 100%; padding: 14px;
+            background: linear-gradient(135deg, var(--accent-violet), #4f46e5);
+            color: white; border: none; border-radius: 12px;
+            font-weight: 700; font-size: 14px;
+            cursor: pointer; margin-top: 10px;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+            position: relative; overflow: hidden;
+            box-shadow: 0 4px 20px rgba(124,58,237,0.4);
+        }
+        .btn-primary::before {
+            content: '';
+            position: absolute; top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.5s ease;
+        }
+        .btn-primary:hover::before { left: 100%; }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(124,58,237,0.5);
+        }
+        .btn-primary:active { transform: translateY(0); }
+
+        /* Login btn alias */
+        .login-btn { 
+            width: 100%; padding: 14px;
+            background: linear-gradient(135deg, var(--accent-violet), #4f46e5);
+            color: white; border: none; border-radius: 12px;
+            font-weight: 700; font-size: 14px;
+            cursor: pointer; margin-top: 10px;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+            position: relative; overflow: hidden;
+            box-shadow: 0 4px 20px rgba(124,58,237,0.4);
+        }
+        .login-btn::before {
+            content: '';
+            position: absolute; top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.5s ease;
+        }
+        .login-btn:hover::before { left: 100%; }
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(124,58,237,0.5);
+        }
+        .login-btn:active { transform: translateY(0); }
+
+        /* ===== INSTRUCTIONS SCREEN ===== */
+        .instructions-screen {
+            display: none; flex-direction: column;
+            align-items: center; justify-content: flex-start;
+            min-height: 100vh; padding: 20px;
+            position: relative;
+        }
+
+        .instructions-container {
+            width: 100%; max-width: 720px;
+            padding: 36px 36px;
+            max-height: 92vh; overflow-y: auto;
+            animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            margin: 10px 0;
+        }
+
+        .instructions-container::-webkit-scrollbar { width: 4px; }
+        .instructions-container::-webkit-scrollbar-track { background: transparent; }
+        .instructions-container::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--accent-violet), var(--accent-cyan));
+            border-radius: 4px;
+        }
+
+        .instructions-title {
+            font-size: 22px; font-weight: 900;
+            background: linear-gradient(135deg, #fff, var(--accent-cyan));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center; margin-bottom: 4px;
+            animation: fadeInDown 0.5s ease 0.1s both;
+        }
+
+        .instructions-subtitle {
+            text-align: center;
+            font-size: 10px; font-weight: 700;
+            color: var(--accent-red);
+            text-transform: uppercase; letter-spacing: 2px;
+            margin-bottom: 28px;
+            animation: fadeInDown 0.5s ease 0.15s both;
+        }
+
+        .instructions-section-heading {
+            display: flex; align-items: center; gap: 10px;
+            font-size: 10px; font-weight: 800;
+            color: var(--accent-cyan);
+            text-transform: uppercase; letter-spacing: 2px;
+            margin: 24px 0 12px 0;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(0,212,255,0.15);
+        }
+        .instructions-section-heading::before {
+            content: '';
+            width: 3px; height: 16px;
+            background: linear-gradient(180deg, var(--accent-cyan), var(--accent-violet));
+            border-radius: 2px;
+            flex-shrink: 0;
+        }
+
+        .instructions-list { list-style: none; padding: 0; }
+        .instructions-list li {
+            font-size: 13px; font-weight: 400;
+            color: var(--text-secondary);
+            padding: 8px 0 8px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+            line-height: 1.7;
+            position: relative;
+            transition: all 0.2s;
+        }
+        .instructions-list li:hover {
+            color: var(--text-primary);
+            padding-left: 26px;
+        }
+        .instructions-list li::before {
+            content: '▸';
+            position: absolute; left: 4px;
+            color: var(--accent-violet);
+            font-size: 10px;
+            transition: all 0.2s;
+        }
+        .instructions-list li:hover::before {
+            left: 10px;
+            color: var(--accent-cyan);
+        }
+        .instructions-list li strong { color: var(--accent-cyan); font-weight: 600; }
+
+        .instructions-warning {
+            background: rgba(245,158,11,0.08);
+            border: 1px solid rgba(245,158,11,0.25);
+            border-left: 3px solid var(--accent-amber);
+            padding: 14px 16px; border-radius: 10px;
+            font-size: 12.5px; color: #fcd34d;
+            margin: 16px 0; line-height: 1.7;
+        }
+
+        .instructions-important {
+            background: rgba(239,68,68,0.08);
+            border: 1px solid rgba(239,68,68,0.25);
+            border-left: 3px solid var(--accent-red);
+            padding: 14px 16px; border-radius: 10px;
+            font-size: 12.5px; color: #fca5a5;
+            margin: 16px 0; line-height: 1.7;
+        }
+
+        /* ===== FIELD SELECT SCREEN ===== */
+        .field-select-screen {
+            display: none; flex-direction: column;
+            align-items: center; justify-content: center;
+            min-height: 100vh; padding: 20px;
+            position: relative;
+        }
+
+        .field-select-container {
+            width: 100%; max-width: 560px;
+            padding: 36px;
+            animation: scaleIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .screen-title {
+            font-size: 22px; font-weight: 900;
+            background: linear-gradient(135deg, #fff, var(--accent-cyan));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center; margin-bottom: 4px;
+        }
+
+        .screen-subtitle {
+            text-align: center;
+            font-size: 10px; font-weight: 700;
+            color: var(--accent-red);
+            text-transform: uppercase; letter-spacing: 2px;
+            margin-bottom: 24px;
+        }
+
+        /* ===== FIELD CARDS ===== */
+        .field-selector { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+
+        .field-card {
+            display: flex; align-items: center; gap: 14px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 14px; padding: 14px 16px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            animation: fadeInUp 0.4s ease both;
+            position: relative; overflow: hidden;
+        }
+        .field-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 3px; height: 100%;
+            background: linear-gradient(180deg, var(--accent-violet), var(--accent-cyan));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .field-card:nth-child(1) { animation-delay: 0.05s; }
+        .field-card:nth-child(2) { animation-delay: 0.1s; }
+        .field-card:nth-child(3) { animation-delay: 0.15s; }
+        .field-card:nth-child(4) { animation-delay: 0.2s; }
+        .field-card:nth-child(5) { animation-delay: 0.25s; }
+
+        .field-card:hover {
+            border-color: rgba(0,212,255,0.3);
+            background: rgba(0,212,255,0.05);
+            transform: translateX(4px);
+        }
+        .field-card:hover::before { opacity: 1; }
+
+        .field-card.selected {
+            border-color: var(--accent-cyan);
+            background: rgba(0,212,255,0.08);
+            box-shadow: 0 0 20px rgba(0,212,255,0.1);
+            animation: glowPulse 2.5s ease-in-out infinite;
+        }
+        .field-card.selected::before { opacity: 1; }
+
+        .field-card input[type="radio"] {
+            width: 16px; height: 16px;
+            accent-color: var(--accent-cyan);
+            flex-shrink: 0;
+        }
+
+        .field-card-content { flex: 1; }
+
+        .field-card-title {
+            font-weight: 700; font-size: 13px;
+            color: var(--text-primary);
+            margin-bottom: 2px;
+        }
+
+        .field-card-detail {
+            font-size: 11px; color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .field-card-weightage {
+            font-size: 10px; color: var(--accent-cyan);
+            background: rgba(0,212,255,0.08);
+            border: 1px solid rgba(0,212,255,0.15);
+            padding: 2px 8px; border-radius: 4px;
+            display: inline-block;
+        }
+
+        .field-card-code {
+            font-size: 10px; font-weight: 800;
+            color: var(--accent-violet);
+            background: rgba(124,58,237,0.15);
+            border: 1px solid rgba(124,58,237,0.3);
+            padding: 4px 10px; border-radius: 6px;
+            flex-shrink: 0;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* ===== SECONDARY BUTTONS ===== */
+        .btn-aggregate {
+            width: 100%; padding: 12px;
+            background: rgba(16,185,129,0.1);
+            border: 1px solid rgba(16,185,129,0.3);
+            color: var(--accent-green);
+            border-radius: 12px; font-weight: 700; font-size: 13px;
+            cursor: pointer; margin-top: 8px;
+            transition: all 0.3s ease;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+        }
+        .btn-aggregate:hover {
+            background: rgba(16,185,129,0.18);
+            border-color: var(--accent-green);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 16px rgba(16,185,129,0.2);
+        }
+
+        .btn-back {
+            width: 100%; padding: 11px;
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.08);
+            color: var(--text-muted);
+            border-radius: 12px; font-size: 12px; font-weight: 600;
+            cursor: pointer; margin-top: 8px;
+            transition: all 0.2s;
+        }
+        .btn-back:hover {
+            border-color: rgba(0,212,255,0.3);
+            color: var(--accent-cyan);
+            background: rgba(0,212,255,0.04);
+        }
+
+        /* ===== AGGREGATE MODAL ===== */
+        .aggregate-modal-overlay {
+            display: none; position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(8px);
+            justify-content: center; align-items: center;
+            z-index: 9999; padding: 16px;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .aggregate-modal-body {
+            background: var(--bg-card);
+            border: 1px solid rgba(0,212,255,0.15);
+            border-radius: 20px; padding: 30px;
+            max-width: 500px; width: 100%;
+            max-height: 92vh; overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.6), var(--shadow-cyan);
+            animation: scaleIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+        }
+        .aggregate-modal-body::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+        }
+
+        .aggregate-modal-body::-webkit-scrollbar { width: 4px; }
+        .aggregate-modal-body::-webkit-scrollbar-track { background: transparent; }
+        .aggregate-modal-body::-webkit-scrollbar-thumb {
+            background: var(--accent-cyan); border-radius: 4px;
+        }
+
+        .agg-title {
+            font-size: 20px; font-weight: 900;
+            background: linear-gradient(135deg, #fff, var(--accent-cyan));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center; margin-bottom: 4px;
+        }
+
+        .agg-subtitle {
+            text-align: center;
+            font-size: 10px; font-weight: 700;
+            color: var(--accent-red);
+            text-transform: uppercase; letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .agg-tab-row {
+            display: flex; gap: 8px; margin-bottom: 20px;
+            background: var(--bg-secondary);
+            padding: 4px; border-radius: 12px;
+        }
+
+        .agg-tab {
+            flex: 1; padding: 9px;
+            border: none; border-radius: 9px;
+            background: transparent;
+            font-size: 12px; font-weight: 700;
+            cursor: pointer; text-align: center;
+            color: var(--text-muted);
+            transition: all 0.25s ease;
+        }
+        .agg-tab.active {
+            background: linear-gradient(135deg, var(--accent-violet), #4f46e5);
+            color: white;
+            box-shadow: 0 2px 10px rgba(124,58,237,0.3);
+        }
+        .agg-tab:hover:not(.active) { color: var(--text-primary); }
+
+        .agg-panel { display: none; }
+        .agg-panel.active { display: block; animation: fadeIn 0.3s ease; }
+
+        .agg-formula-box {
+            background: rgba(0,212,255,0.04);
+            border: 1px solid rgba(0,212,255,0.15);
+            border-left: 3px solid var(--accent-cyan);
+            padding: 14px 16px; border-radius: 10px;
+            font-size: 12px; color: var(--text-secondary);
+            margin-bottom: 18px; line-height: 1.8;
+        }
+        .agg-formula-box strong { color: var(--accent-cyan); }
+
+        .agg-field-group { margin-bottom: 14px; }
+
+        .agg-field-group label {
+            display: block;
+            font-size: 10px; font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase; letter-spacing: 1.5px;
+            margin-bottom: 8px;
+        }
+
+        .agg-input-row { display: flex; gap: 8px; align-items: center; }
+
+        .agg-input-row input {
+            flex: 1; padding: 10px 12px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 13px; color: var(--text-primary);
+            outline: none;
+            transition: all 0.25s;
+            font-family: 'Inter', sans-serif;
+        }
+        .agg-input-row input::placeholder { color: var(--text-muted); }
+        .agg-input-row input:focus {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 0 2px rgba(0,212,255,0.1);
+            background: rgba(0,212,255,0.03);
+        }
+        .agg-input-row input.input-error {
+            border-color: var(--accent-red);
+            box-shadow: 0 0 0 2px rgba(239,68,68,0.12);
+        }
+
+        .agg-input-row span {
+            font-size: 11px; color: var(--text-muted);
+            font-weight: 600; white-space: nowrap;
+        }
+
+        .agg-calculate-btn {
+            width: 100%; padding: 12px;
+            background: linear-gradient(135deg, var(--accent-violet), #4f46e5);
+            color: white; border: none; border-radius: 10px;
+            font-weight: 700; font-size: 13px;
+            cursor: pointer; margin-top: 6px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(124,58,237,0.3);
+        }
+        .agg-calculate-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(124,58,237,0.4);
+        }
+
+        .agg-result-box {
+            display: none; margin-top: 18px;
+            background: rgba(16,185,129,0.08);
+            border: 1px solid rgba(16,185,129,0.3);
+            border-radius: 14px; padding: 20px;
+            text-align: center;
+            animation: bounceIn 0.45s ease-out;
+        }
+        .agg-result-box.show { display: block; }
+
+        .agg-result-score {
+            font-size: 38px; font-weight: 900;
+            color: var(--accent-green);
+            font-family: 'JetBrains Mono', monospace;
+            margin: 6px 0;
+            text-shadow: 0 0 20px rgba(16,185,129,0.4);
+        }
+
+        .agg-result-label {
+            font-size: 11px; color: var(--text-muted);
+            margin-bottom: 6px; font-weight: 600;
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+
+        .agg-result-breakdown {
+            font-size: 12px; color: var(--text-secondary);
+            background: rgba(0,0,0,0.2);
+            border: 1px solid rgba(16,185,129,0.15);
+            border-radius: 8px; padding: 12px;
+            margin-top: 12px; text-align: left;
+            line-height: 1.9; font-family: 'JetBrains Mono', monospace;
+        }
+        .agg-result-breakdown strong { color: var(--accent-green); }
+
+        .agg-close-btn {
+            width: 100%; padding: 11px; margin-top: 16px;
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.08);
+            color: var(--text-muted);
+            border-radius: 10px; font-size: 12px; font-weight: 600;
+            cursor: pointer; transition: all 0.2s;
+        }
+        .agg-close-btn:hover {
+            border-color: rgba(239,68,68,0.4);
+            color: var(--accent-red);
+            background: rgba(239,68,68,0.05);
+        }
+
+        .agg-error {
+            color: #fca5a5; font-size: 11.5px;
+            margin-top: 8px; font-weight: 600; display: none;
+            background: rgba(239,68,68,0.08);
+            border: 1px solid rgba(239,68,68,0.25);
+            border-radius: 8px; padding: 10px 13px;
+            line-height: 1.6;
+        }
+
+        /* ===== EXAM INTERFACE (kept functional, styled to match) ===== */
+        .exam-interface { display: none; padding: 10px; }
+        .test-table { width: 100%; border-collapse: collapse; border: 2px solid rgba(0,212,255,0.3); margin-bottom: 8px; background: var(--bg-card); border-radius: 8px; overflow: hidden; }
+        .top-header-row { background: var(--bg-secondary); border-bottom: 2px solid rgba(0,212,255,0.3); color: var(--accent-cyan); font-weight: bold; padding: 6px 10px; font-size: 14px; text-transform: uppercase; font-family: 'JetBrains Mono', monospace; }
+        .stream-title { text-align: center; color: var(--accent-red); font-weight: bold; font-size: 13px; border-bottom: 2px solid rgba(0,212,255,0.3); padding: 5px; background: var(--bg-card2); }
+        .workspace-container { display: flex; border-bottom: 2px solid rgba(0,212,255,0.3); min-height: 300px; }
+        .left-main-canvas { flex: 1; display: flex; flex-direction: column; border-right: 2px solid rgba(0,212,255,0.3); }
+        .question-meta-bar { background: rgba(0,212,255,0.08); color: var(--accent-cyan); font-weight: bold; font-size: 13px; padding: 5px 10px; border-bottom: 1px solid rgba(0,212,255,0.2); display: flex; justify-content: space-between; }
+        .question-body-pane { padding: 18px 20px; font-size: 15px; font-weight: 500; color: var(--text-primary); min-height: 100px; border-bottom: 2px solid rgba(0,212,255,0.2); line-height: 1.7; background: var(--bg-card); text-align: left; }
+        .passage-container { background: rgba(124,58,237,0.06); border: 1px solid rgba(124,58,237,0.2); border-left: 4px solid var(--accent-violet); padding: 14px 16px; margin-bottom: 14px; font-weight: 400; font-size: 14px; line-height: 1.7; color: var(--text-secondary); border-radius: 6px; }
+        .passage-label { font-size: 10px; font-weight: 700; color: var(--accent-violet); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+        .question-text { font-weight: 600; font-size: 15px; color: var(--text-primary); }
+        .question-diagram { display: block; max-width: 280px; height: auto; margin: 12px auto; border-radius: 8px; border: 1px solid rgba(0,212,255,0.2); }
+        .options-pane-title { background: rgba(0,212,255,0.06); color: var(--accent-cyan); font-weight: bold; font-size: 12px; padding: 5px 10px; border-bottom: 1px solid rgba(0,212,255,0.15); text-transform: uppercase; letter-spacing: 1px; }
+        .options-list-wrapper { padding: 12px 15px; display: flex; flex-direction: column; gap: 7px; background: var(--bg-card); flex: 1; }
+        .option-row-item { display: flex; align-items: center; border: 1px solid rgba(255,255,255,0.07); padding: 11px 14px; background: var(--bg-secondary); cursor: pointer; border-radius: 8px; transition: all 0.2s; }
+        .option-row-item:hover { background: rgba(0,212,255,0.06); border-color: rgba(0,212,255,0.3); }
+        .option-row-item.selected { background: rgba(0,212,255,0.1); border: 1px solid var(--accent-cyan); font-weight: bold; box-shadow: 0 0 10px rgba(0,212,255,0.1); }
+        .option-row-item::before { content: ''; display: inline-block; width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.15); margin-right: 12px; flex-shrink: 0; background: transparent; transition: all 0.2s; }
+        .option-row-item.selected::before { border-color: var(--accent-cyan); background: var(--accent-cyan); box-shadow: inset 0 0 0 3px var(--bg-secondary); }
+        .option-radio-input { display: none; }
+        .option-text { text-align: left; font-size: 14px; color: var(--text-primary); }
+        .option-text .katex { font-size: 1.05em; }
+        .option-text .katex-display { display: inline-block; }
+        .right-photo-panel { width: 160px; padding: 12px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; background: var(--bg-card2); }
+        .photo-box-frame { width: 120px; height: 140px; border: 1px solid rgba(0,212,255,0.3); display: flex; align-items: center; justify-content: center; text-align: center; font-weight: bold; font-size: 12px; color: var(--text-muted); background: var(--bg-secondary); margin-bottom: 12px; border-radius: 8px; }
+        .navigation-grid-wrapper { border: 1px solid rgba(0,212,255,0.2); margin: 8px 0; padding: 10px; background: var(--bg-card2); border-radius: 8px; }
+        .nav-section-label { display: flex; align-items: center; gap: 8px; margin: 4px 0 6px 0; }
+        .nav-section-label span { font-size: 9px; font-weight: 800; color: var(--accent-cyan); background: rgba(0,212,255,0.1); border: 1px solid rgba(0,212,255,0.2); padding: 2px 10px; border-radius: 4px; text-transform: uppercase; letter-spacing: 1px; }
+        .nav-sub-grid { display: grid; gap: 4px; margin-bottom: 10px; }
+        .nav-square-btn { background: var(--bg-secondary); border: 1px solid rgba(255,255,255,0.08); text-align: center; font-size: 10px; padding: 5px 0; cursor: pointer; font-weight: 700; color: var(--text-muted); border-radius: 5px; transition: all 0.15s; font-family: 'JetBrains Mono', monospace; }
+        .nav-square-btn:hover { background: rgba(0,212,255,0.08); border-color: rgba(0,212,255,0.3); color: var(--accent-cyan); }
+        .nav-square-btn.active-focus { border: 2px solid var(--accent-red); background: rgba(239,68,68,0.1); color: var(--accent-red); }
+        .nav-square-btn.filled { background: rgba(16,185,129,0.2); color: var(--accent-green); border-color: rgba(16,185,129,0.4); }
+        .nav-square-btn.flagged-review { background: rgba(245,158,11,0.2); color: var(--accent-amber); border-color: rgba(245,158,11,0.4); }
+        .bottom-action-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; flex-wrap: wrap; gap: 6px; }
+        .timer-dashboard { display: flex; border: 1px solid rgba(16,185,129,0.3); background: var(--bg-card); height: 50px; align-items: center; flex-shrink: 0; border-radius: 10px; overflow: hidden; }
+        .timer-left-banner { background: rgba(16,185,129,0.15); color: var(--accent-green); font-size: 9px; padding: 5px 10px; height: 100%; display: flex; flex-direction: column; justify-content: center; font-weight: 800; text-align: center; text-transform: uppercase; letter-spacing: 0.5px; border-right: 1px solid rgba(16,185,129,0.2); }
+        .timer-countdown-clock { font-size: 22px; font-weight: 700; color: var(--accent-green); padding: 0 14px; font-family: 'JetBrains Mono', monospace; min-width: 130px; text-align: center; text-shadow: 0 0 15px rgba(16,185,129,0.4); }
+        .finish-trigger-link { color: var(--accent-cyan); font-weight: 700; text-decoration: none; cursor: pointer; font-size: 12px; border-bottom: 1px dashed rgba(0,212,255,0.4); transition: color 0.2s; }
+        .finish-trigger-link:hover { color: var(--accent-red); border-color: rgba(239,68,68,0.4); }
+        .button-bar-right { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+        .retro-control-btn { padding: 7px 13px; font-size: 11px; font-weight: 700; color: white; border: none; cursor: pointer; border-radius: 7px; white-space: nowrap; transition: all 0.2s; text-transform: uppercase; letter-spacing: 0.5px; }
+        .btn-system { background: linear-gradient(135deg, #7c3aed, #4f46e5); box-shadow: 0 2px 8px rgba(124,58,237,0.3); }
+        .btn-navigational { background: linear-gradient(135deg, #3b82f6, #1d4ed8); box-shadow: 0 2px 8px rgba(59,130,246,0.3); }
+        .btn-review { background: linear-gradient(135deg, #f59e0b, #d97706); box-shadow: 0 2px 8px rgba(245,158,11,0.3); }
+        .btn-subject { background: linear-gradient(135deg, #374151, #1f2937); border: 1px solid rgba(255,255,255,0.1); }
+        .retro-control-btn:hover { opacity: 0.88; transform: translateY(-1px); }
+
+        /* ===== RESULT MODAL ===== */
+        .modal-screen {
+            display: none; position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(10px);
+            justify-content: center; align-items: center;
+            z-index: 9999;
+        }
+
+        .modal-body {
+            background: var(--bg-card);
+            border: 1px solid rgba(0,212,255,0.15);
+            border-radius: 24px; padding: 30px;
+            text-align: center; max-width: 720px;
+            width: 95%; max-height: 92vh;
+            overflow-y: auto;
+            animation: scaleIn 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 20px 80px rgba(0,0,0,0.7), var(--shadow-cyan);
+            position: relative;
+        }
+        .modal-body::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+        }
+        .modal-body::-webkit-scrollbar { width: 4px; }
+        .modal-body::-webkit-scrollbar-track { background: transparent; }
+        .modal-body::-webkit-scrollbar-thumb { background: var(--accent-cyan); border-radius: 4px; }
+
+        .confetti-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 10000; overflow: hidden;
+        }
+        .confetti-piece {
+            position: absolute; width: 10px; height: 10px;
+            top: -20px; animation: confettiFall linear forwards;
+        }
+
+        .score-output {
+            font-size: 52px; font-weight: 900;
+            background: linear-gradient(135deg, var(--accent-green), var(--accent-cyan));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 14px 0;
+            font-family: 'JetBrains Mono', monospace;
+            animation: bounceIn 0.7s ease-out;
+            text-shadow: none;
+        }
+
+        .result-grade-badge {
+            display: inline-block; padding: 7px 22px;
+            border-radius: 50px; font-size: 12px; font-weight: 700;
+            margin-bottom: 16px;
+            animation: scaleIn 0.4s ease-out 0.25s both;
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+        .grade-excellent { background: rgba(16,185,129,0.15); color: var(--accent-green); border: 1px solid rgba(16,185,129,0.3); }
+        .grade-good { background: rgba(59,130,246,0.15); color: #60a5fa; border: 1px solid rgba(59,130,246,0.3); }
+        .grade-average { background: rgba(245,158,11,0.15); color: var(--accent-amber); border: 1px solid rgba(245,158,11,0.3); }
+        .grade-poor { background: rgba(239,68,68,0.15); color: var(--accent-red); border: 1px solid rgba(239,68,68,0.3); }
+
+        .result-stats-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            gap: 10px; margin: 16px 0;
+        }
+
+        .result-stat-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px; padding: 14px 8px;
+            animation: fadeInUp 0.35s ease-out both;
+            transition: all 0.2s;
+        }
+        .result-stat-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(0,212,255,0.2);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        .result-stat-card .stat-value {
+            font-size: 24px; font-weight: 900;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .result-stat-card .stat-label {
+            font-size: 9px; color: var(--text-muted);
+            text-transform: uppercase; letter-spacing: 1px;
+            margin-top: 4px; font-weight: 600;
+        }
+
+        .review-header {
+            background: linear-gradient(135deg, rgba(124,58,237,0.2), rgba(0,212,255,0.1));
+            border: 1px solid rgba(0,212,255,0.15);
+            color: var(--accent-cyan);
+            text-align: left; padding: 10px 16px;
+            font-size: 11px; font-weight: 800;
+            margin-top: 20px; text-transform: uppercase;
+            letter-spacing: 1.5px; border-radius: 10px;
+        }
+
+        .review-box {
+            border: 1px solid rgba(255,255,255,0.06);
+            background: rgba(239,68,68,0.04);
+            border-left: 3px solid var(--accent-red);
+            text-align: left; padding: 14px;
+            margin-top: 8px; font-size: 12.5px;
+            line-height: 1.65; border-radius: 8px;
+            transition: all 0.2s;
+        }
+        .review-box:hover { transform: translateX(4px); }
+        .review-box.box-correct {
+            background: rgba(16,185,129,0.04);
+            border-left: 3px solid var(--accent-green);
+        }
+        .review-box p { color: var(--text-secondary); }
+        .review-box p strong { color: var(--text-primary); }
+
+        .review-filter-bar {
+            display: flex; gap: 8px; margin: 18px 0 12px 0;
+            flex-wrap: wrap; justify-content: center;
+        }
+
+        .review-filter-btn {
+            padding: 6px 16px;
+            border: 1px solid var(--border);
+            border-radius: 50px; font-size: 10px;
+            font-weight: 700; cursor: pointer;
+            background: transparent; color: var(--text-muted);
+            transition: all 0.25s; text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .review-filter-btn.active {
+            border-color: var(--accent-violet);
+            background: rgba(124,58,237,0.2);
+            color: #c4b5fd;
+        }
+        .review-filter-btn:hover:not(.active) {
+            border-color: rgba(0,212,255,0.3);
+            color: var(--accent-cyan);
+        }
+
+        .hidden { display: none !important; }
+        .katex-display { display: inline-block; margin: 0; }
+        .katex { font-size: 1.1em; }
+
+        /* ===== DIVIDER ===== */
+        .form-divider {
+            display: flex; align-items: center; gap: 12px;
+            margin: 18px 0;
+        }
+        .form-divider::before, .form-divider::after {
+            content: '';
+            flex: 1; height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+        }
+        .form-divider span {
+            font-size: 10px; color: var(--text-muted);
+            font-weight: 700; text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 500px) {
+            .result-stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .login-container, .instructions-container,
+            .field-select-container, .aggregate-modal-body { padding: 24px 18px; }
+            .login-title { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Background Elements -->
+<div class="bg-grid"></div>
+<div class="bg-orb-1"></div>
+<div class="bg-orb-2"></div>
+
+<!-- ===== LOGIN SCREEN ===== -->
+<div class="login-screen" id="loginScreenView">
+    <div class="glass-card login-container">
+        <div class="login-logo-area">
+            <div class="login-logo-icon">🎓</div>
+            <div class="login-title">Mock Exam Portal</div>
+            <div class="login-subtitle">Designed for NUST · NET Preparation</div>
+        </div>
+
+        <div style="text-align:center;margin-bottom:24px;">
+            <div class="status-badge">
+                <div class="pulse-dot"></div>
+                <span>System Online · All Services Active</span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Candidate Roll Number / ID</label>
+            <input type="text" id="candidateIdInput" placeholder="e.g., NUST-786-ICS">
+        </div>
+
+        <div class="form-group">
+            <label>Access Password</label>
+            <div class="password-wrapper">
+                <input type="password" id="candidatePassInput" placeholder="Enter your password">
+                <button type="button" class="toggle-password-btn" onclick="togglePasswordVisibility()">Show</button>
+            </div>
+        </div>
+
+        <button class="login-btn" onclick="authenticateUserLogin()">
+            ⚡ Login &amp; View Instructions
+        </button>
+
+        <div class="form-divider" style="margin-top:20px;">
+            <span>Secure · Encrypted · Practice Only</span>
+        </div>
+
+        <p style="text-align:center;font-size:11px;color:var(--text-muted);line-height:1.6;">
+            This portal is designed exclusively for NUST NET preparation.<br>
+            Results are for practice purposes only.
+        </p>
+    </div>
+</div>
+
+<!-- ===== INSTRUCTIONS SCREEN ===== -->
+<div class="instructions-screen" id="instructionsScreenView">
+    <div class="glass-card instructions-container">
+        <div style="text-align:center;margin-bottom:16px;">
+            <div class="status-badge">
+                <div class="pulse-dot"></div>
+                <span>Candidate: <span id="instructionsCandidateId" style="color:#fff;">---</span></span>
+            </div>
+        </div>
+
+        <div class="instructions-title">NUST NET Candidate Instructions</div>
+        <div class="instructions-subtitle">Computer Based Entry Test (CBNET) — Official Guidelines</div>
+
+        <div class="instructions-section-heading">General Information</div>
+        <ul class="instructions-list">
+            <li>This is a <strong>Computer Based Entry Test (CBNET / NET)</strong> conducted by the National University of Sciences &amp; Technology (NUST), Islamabad.</li>
+            <li>The test consists of <strong>200 Multiple Choice Questions (MCQs)</strong> with a total duration of <strong>3 hours (180 minutes)</strong>.</li>
+            <li>Each correct answer carries <strong>1 mark</strong>. There is <strong>NO negative marking</strong> for wrong answers.</li>
+            <li>The test is divided into sections based on your selected field / stream.</li>
+            <li>Candidates must attempt the test <strong>individually</strong>. Any form of assistance or collaboration is strictly prohibited.</li>
+        </ul>
+
+        <div class="instructions-section-heading">Test Structure by Field</div>
+        <ul class="instructions-list">
+            <li><strong>NET-Engineering:</strong> Mathematics (100) + Physics (60) + English (40)</li>
+            <li><strong>NET-Applied Sciences:</strong> Biology (100) + Chemistry (60) + English (40)</li>
+            <li><strong>NET-Business &amp; Social Sciences:</strong> Quantitative Maths (100) + English (100)</li>
+            <li><strong>NET-Architecture:</strong> Design Aptitude (100) + Mathematics (60) + English (40)</li>
+            <li><strong>NET-Natural Sciences:</strong> Mathematics (100) + English (100)</li>
+        </ul>
+
+        <div class="instructions-section-heading">How to Navigate the Test</div>
+        <ul class="instructions-list">
+            <li>Click on any option to <strong>select your answer</strong>. Your selection will be highlighted.</li>
+            <li>Press <strong>Save</strong> to record your answer and advance to the next question.</li>
+            <li>Use <strong>Next</strong> and <strong>Prev</strong> buttons to move between questions.</li>
+            <li>Click any number in the <strong>Navigation Grid</strong> to jump to that question.</li>
+            <li>Use <strong>subject buttons</strong> to jump to the start of a particular section.</li>
+            <li>You can <strong>revisit and change</strong> any answer before submitting.</li>
+        </ul>
+
+        <div class="instructions-section-heading">Navigation Colour Legend</div>
+        <ul class="instructions-list">
+            <li><strong style="color:var(--text-muted);">Grey</strong> = Not yet answered</li>
+            <li><strong style="color:var(--accent-green);">Green</strong> = Answer saved</li>
+            <li><strong style="color:var(--accent-amber);">Amber</strong> = Marked for review</li>
+            <li><strong style="color:var(--accent-red);">Red Border</strong> = Currently active question</li>
+        </ul>
+
+        <div class="instructions-section-heading">Review &amp; Flagging</div>
+        <ul class="instructions-list">
+            <li>Click <strong>Review</strong> to flag a question for later. Flagged questions appear in amber.</li>
+            <li>Flagged questions are not automatically submitted. You must save your answer separately.</li>
+            <li>Answer all questions if possible, as there is no penalty for wrong answers.</li>
+        </ul>
+
+        <div class="instructions-section-heading">Timer &amp; Submission</div>
+        <ul class="instructions-list">
+            <li>The countdown timer is displayed at the bottom left throughout the test.</li>
+            <li>When time reaches <strong>00:00:00</strong>, the test is <strong>automatically submitted</strong>.</li>
+            <li>Click <strong>"Click here to FINISH Test"</strong> to submit early after confirmation.</li>
+            <li>Once submitted, you <strong>cannot return</strong> to the test.</li>
+        </ul>
+
+        <div class="instructions-warning">
+            <strong>📊 Aggregate Formula:</strong> Your NUST merit is calculated as:
+            <strong>75% NET + 15% FSc/A-Level + 10% Matric/O-Level</strong>.
+            Use the Aggregate Calculator on the next screen to estimate your merit.
+        </div>
+
+        <div class="instructions-important">
+            <strong>⚠ Important:</strong> Do not refresh or close the browser during the test. Do not use unfair means.
+            NUST reserves the right to cancel the candidature of any candidate found violating rules.
+            Results shown at the end are for practice purposes only.
+        </div>
+
+        <button class="login-btn" onclick="goToFieldSelect()" style="margin-top:16px;">
+            Select Field / Stream →
+        </button>
+    </div>
+</div>
+
+<!-- ===== FIELD SELECT SCREEN ===== -->
+<div class="field-select-screen" id="fieldSelectScreenView">
+    <div class="glass-card field-select-container">
+        <div style="text-align:center;margin-bottom:20px;">
+            <div class="status-badge">
+                <div class="pulse-dot"></div>
+                <span>Candidate: <span id="fieldSelectCandidateId" style="color:#fff;">NUST026</span></span>
+            </div>
+        </div>
+
+        <div class="screen-title">Select Your Test Field</div>
+        <div class="screen-subtitle">Choose your stream to begin assessment</div>
+
+        <div class="field-selector" id="fieldSelectorContainer">
+            <div class="field-card" onclick="selectField(this,'engineering')">
+                <input type="radio" name="fieldChoice" value="engineering">
+                <div class="field-card-content">
+                    <div class="field-card-title">NET-Engineering</div>
+                    <div class="field-card-detail">HSSC Pre-Engg / Pre-Med* / ICS / equivalent</div>
+                    <div class="field-card-weightage">Mathematics 50% · Physics 30% · English 20%</div>
+                </div>
+                <div class="field-card-code">ENG</div>
+            </div>
+
+            <div class="field-card" onclick="selectField(this,'applied_sciences')">
+                <input type="radio" name="fieldChoice" value="applied_sciences">
+                <div class="field-card-content">
+                    <div class="field-card-title">NET-Applied Sciences</div>
+                    <div class="field-card-detail">HSSC Pre-Medical group / equivalent</div>
+                    <div class="field-card-weightage">Biology 50% · Chemistry 30% · English 20%</div>
+                </div>
+                <div class="field-card-code">APS</div>
+            </div>
+
+            <div class="field-card" onclick="selectField(this,'business_studies')">
+                <input type="radio" name="fieldChoice" value="business_studies">
+                <div class="field-card-content">
+                    <div class="field-card-title">NET-Business &amp; Social Sciences</div>
+                    <div class="field-card-detail">HSSC with any combination / equivalent</div>
+                    <div class="field-card-weightage">Quantitative Mathematics 50% · English 50%</div>
+                </div>
+                <div class="field-card-code">BUS</div>
+            </div>
+
+            <div class="field-card" onclick="selectField(this,'architecture')">
+                <input type="radio" name="fieldChoice" value="architecture">
+                <div class="field-card-content">
+                    <div class="field-card-title">NET-Architecture / Industrial Design</div>
+                    <div class="field-card-detail">HSSC with Maths and Physics / equivalent</div>
+                    <div class="field-card-weightage">Design Aptitude 50% · Mathematics 30% · English 20%</div>
+                </div>
+                <div class="field-card-code">ARC</div>
+            </div>
+
+            <div class="field-card" onclick="selectField(this,'natural_sciences')">
+                <input type="radio" name="fieldChoice" value="natural_sciences">
+                <div class="field-card-content">
+                    <div class="field-card-title">NET-Natural Sciences</div>
+                    <div class="field-card-detail">HSSC / equivalent</div>
+                    <div class="field-card-weightage">Mathematics 50% · English 50%</div>
+                </div>
+                <div class="field-card-code">NSC</div>
+            </div>
+        </div>
+
+        <button class="login-btn" onclick="startExam()">🚀 Start Assessment</button>
+        <button class="btn-aggregate" onclick="openAggregateModal()">📊 Aggregate Calculator</button>
+        <button class="btn-back" onclick="goBackToInstructions()">← Back to Instructions</button>
+    </div>
+</div>
+
+<!-- ===== AGGREGATE CALCULATOR MODAL ===== -->
+<div class="aggregate-modal-overlay" id="aggregateModalOverlay" onclick="closeAggOnBackdrop(event)">
+    <div class="aggregate-modal-body">
+        <div class="agg-title">NUST Aggregate Calculator</div>
+        <div class="agg-subtitle">Estimate your merit score instantly</div>
+
+        <div class="agg-tab-row">
+            <div class="agg-tab active" id="tabFsc" onclick="switchAggTab('fsc')">FSc / Matric</div>
+            <div class="agg-tab" id="tabAlevel" onclick="switchAggTab('alevel')">A-Level / O-Level</div>
+        </div>
+
+        <!-- FSc Panel -->
+        <div class="agg-panel active" id="panelFsc">
+            <div class="agg-formula-box">
+                <strong>NUST Formula (FSc/Matric):</strong><br>
+                Aggregate = <strong>75%</strong> × (NET/200 × 100) + <strong>15%</strong> × (FSc/Total × 100) + <strong>10%</strong> × (Matric/Total × 100)
+            </div>
+            <div class="agg-field-group">
+                <label>NET Score</label>
+                <div class="agg-input-row">
+                    <input type="number" id="fsc_net" placeholder="Obtained (max 200)" min="0" max="200">
+                    <span>/ 200</span>
+                </div>
+            </div>
+            <div class="agg-field-group">
+                <label>FSc / HSSC Marks</label>
+                <div class="agg-input-row">
+                    <input type="number" id="fsc_obtained" placeholder="Obtained" min="0">
+                    <span>out of</span>
+                    <input type="number" id="fsc_total" placeholder="Total" min="0">
+                </div>
+            </div>
+            <div class="agg-field-group">
+                <label>Matric / SSC Marks</label>
+                <div class="agg-input-row">
+                    <input type="number" id="matric_obtained" placeholder="Obtained" min="0">
+                    <span>out of</span>
+                    <input type="number" id="matric_total" placeholder="Total" min="0">
+                </div>
+            </div>
+            <div class="agg-error" id="fscError"></div>
+            <button class="agg-calculate-btn" onclick="calculateAggregateFsc()">Calculate Aggregate</button>
+            <div class="agg-result-box" id="fscResultBox">
+                <div class="agg-result-label">Your Estimated NUST Aggregate</div>
+                <div class="agg-result-score" id="fscResultScore"></div>
+                <div class="agg-result-breakdown" id="fscResultBreakdown"></div>
+            </div>
+        </div>
+
+        <!-- A-Level Panel -->
+        <div class="agg-panel" id="panelAlevel">
+            <div class="agg-formula-box">
+                <strong>NUST Formula (A-Level / O-Level via IBCC):</strong><br><br>
+                NUST uses IBCC equivalence to convert Cambridge grades to marks.<br><br>
+                <strong>IBCC Grade Conversion (per subject):</strong><br>
+                A* = 90 · A = 85 · B = 75 · C = 65 · D = 55 · E = 45<br><br>
+                Aggregate = <strong>75%</strong> × (NET/200 × 100) + <strong>15%</strong> × (A-Level/Total × 100) + <strong>10%</strong> × (O-Level/Total × 100)
+            </div>
+            <div class="agg-field-group">
+                <label>NET Score</label>
+                <div class="agg-input-row">
+                    <input type="number" id="al_net" placeholder="Obtained (max 200)" min="0" max="200">
+                    <span>/ 200</span>
+                </div>
+            </div>
+            <div class="agg-field-group">
+                <label>A-Level IBCC Equivalent Marks</label>
+                <div class="agg-input-row">
+                    <input type="number" id="al_obtained" placeholder="Obtained" min="0">
+                    <span>out of</span>
+                    <input type="number" id="al_total" placeholder="Total" min="0">
+                </div>
+            </div>
+            <div class="agg-field-group">
+                <label>O-Level IBCC Equivalent Marks</label>
+                <div class="agg-input-row">
+                    <input type="number" id="ol_obtained" placeholder="Obtained" min="0">
+                    <span>out of</span>
+                    <input type="number" id="ol_total" placeholder="Total" min="0">
+                </div>
+            </div>
+            <div class="agg-error" id="alevelError"></div>
+            <button class="agg-calculate-btn" onclick="calculateAggregateAlevel()">Calculate Aggregate</button>
+            <div class="agg-result-box" id="alevelResultBox">
+                <div class="agg-result-label">Your Estimated NUST Aggregate</div>
+                <div class="agg-result-score" id="alevelResultScore"></div>
+                <div class="agg-result-breakdown" id="alevelResultBreakdown"></div>
+            </div>
+        </div>
+
+        <button class="agg-close-btn" onclick="closeAggregateModal()">✕ Close Calculator</button>
+    </div>
+</div>
+
+<!-- ===== EXAM INTERFACE (Unchanged Functionality) ===== -->
+<div class="exam-interface" id="examPortalView">
+    <div class="test-table">
+        <div class="top-header-row" id="currentSubjectHeader">MATHEMATICS</div>
+        <div class="stream-title" id="streamTitleBar">Engineering Stream Mock Portal</div>
+        <div class="workspace-container">
+            <div class="left-main-canvas">
+                <div class="question-meta-bar">
+                    <span id="questionNumTracker">Question No: 1 of 100</span>
+                    <span>Marks: 1</span>
+                </div>
+                <div class="question-body-pane" id="questionTextBox">Loading question...</div>
+                <div class="options-pane-title">Answer — Select the correct option</div>
+                <div class="options-list-wrapper" id="optionsRadioGroup"></div>
+            </div>
+            <div class="right-photo-panel">
+                <div class="photo-box-frame">Your<br>Image<br>Here</div>
+                <div style="font-size:11px;font-weight:700;color:var(--text-secondary);text-align:center;line-height:1.6;">
+                    Candidate ID:<br>
+                    <span style="color:var(--accent-red)" id="displayCandidateId">NUST026</span><br>
+                    <span id="displayFieldCode" style="color:var(--accent-cyan);font-size:10px;font-family:'JetBrains Mono',monospace;">ENG</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation-grid-wrapper" id="navButtonMatrixGrid"></div>
+
+    <div class="bottom-action-row">
+        <div class="timer-dashboard">
+            <div class="timer-left-banner">Remaining<br>Time</div>
+            <div class="timer-countdown-clock" id="timerClockMinutes">03:00:00</div>
+        </div>
+        <div>
+            <span class="finish-trigger-link" onclick="triggerSubmitConfirmation()">
+                Click here to <b>FINISH</b> Test
+            </span>
+        </div>
+        <div class="button-bar-right" id="sectionButtonsContainer">
+            <button class="retro-control-btn btn-system" onclick="saveAnswerState()">Save</button>
+            <button class="retro-control-btn btn-navigational" onclick="shiftActiveIndex(1)">Next ›</button>
+            <button class="retro-control-btn btn-navigational" onclick="shiftActiveIndex(-1)">‹ Prev</button>
+            <button class="retro-control-btn btn-review" onclick="flagQuestionToggle()">Review</button>
+        </div>
+    </div>
+</div>
+
+<!-- Confetti -->
+<div class="confetti-container" id="confettiContainer"></div>
+
+<!-- ===== RESULT MODAL ===== -->
+<div class="modal-screen" id="reportCardModalOverlay">
+    <div class="modal-body">
+        <h2 style="font-size:22px;font-weight:900;background:linear-gradient(135deg,#fff,var(--accent-cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:fadeInDown 0.4s ease both;">
+            NUST Examination Result Summary
+        </h2>
+        <p style="margin-top:8px;font-size:12px;color:var(--text-muted);animation:fadeIn 0.4s ease 0.15s both;">
+            Scoring: +1 per correct answer · No negative marking applied
+        </p>
+
+        <div class="score-output" id="totalScoreTarget">0 / 200</div>
+        <div id="resultGradeBadge"></div>
+        <div class="result-stats-grid" id="resultStatsGrid"></div>
+
+        <div id="subjectScoreBreakdownBox" style="text-align:left;background:var(--bg-secondary);padding:14px;font-size:12.5px;line-height:1.7;border:1px solid var(--border);margin-bottom:16px;border-radius:12px;color:var(--text-secondary);animation:fadeInUp 0.4s ease 0.4s both;"></div>
+
+        <button class="login-btn" style="margin:0 auto 20px auto;display:block;width:180px;background:linear-gradient(135deg,#dc2626,#ef4444);border-radius:12px;font-size:13px;" onclick="window.location.reload()">
+            ✕ Exit Portal
+        </button>
+
+        <div class="review-filter-bar" id="reviewFilterBar">
+            <button class="review-filter-btn active" onclick="filterReview('all', this)">All Questions</button>
+            <button class="review-filter-btn" onclick="filterReview('wrong', this)">Wrong Only</button>
+            <button class="review-filter-btn" onclick="filterReview('correct', this)">Correct Only</button>
+            <button class="review-filter-btn" onclick="filterReview('unattempted', this)">Unattempted</button>
+        </div>
+
+        <div id="wrongQuestionsReviewPanel" style="text-align:left;margin-bottom:20px;"></div>
+
+        <button class="login-btn" style="margin:0 auto;display:block;width:180px;border-radius:12px;font-size:13px;" onclick="window.location.reload()">
+            ↺ Restart Portal
+        </button>
+    </div>
+</div>
+
+<script>
+// ===================== CONFIG =====================
+var FIELD_CONFIG = {
+    'engineering': {
+        label:'NET-Engineering', code:'ENG', description:'Engineering / Computing / ICS Stream', totalMCQs:200,
+        blueprint:{ mathematics:100, physics:60, english:40 },
+        bankKeys:{ mathematics:'mathematics', physics:'physics', english:'english' }
+    },
+    'applied_sciences': {
+        label:'NET-Applied Sciences', code:'APS', description:'Pre-Medical / Applied Biosciences Stream', totalMCQs:200,
+        blueprint:{ biology:100, chemistry:60, english:40 },
+        bankKeys:{ biology:'biology', chemistry:'chemistry', english:'english' }
+    },
+    'business_studies': {
+        label:'NET-Business Studies & Social Sciences', code:'BUS', description:'Business / Social Sciences Stream', totalMCQs:200,
+        blueprint:{ quantitative_mathematics:100, english:100 },
+        bankKeys:{ quantitative_mathematics:'quantitative_mathematics', english:'english' }
+    },
+    'architecture': {
+        label:'NET-Architecture', code:'ARC', description:'Architecture / Industrial Design Stream', totalMCQs:200,
+        blueprint:{ design_aptitude:100, mathematics:60, english:40 },
+        bankKeys:{ design_aptitude:'design_aptitude', mathematics:'mathematics', english:'english' }
+    },
+    'natural_sciences': {
+        label:'NET-Natural Sciences', code:'NSC', description:'Natural Sciences Stream', totalMCQs:200,
+        blueprint:{ mathematics:100, english:100 },
+        bankKeys:{ mathematics:'mathematics', english:'english' }
+    }
+};
+
+var SECTION_LABELS = {
+    mathematics:'MATHEMATICS', physics:'PHYSICS', english:'ENGLISH',
+    biology:'BIOLOGY', chemistry:'CHEMISTRY',
+    quantitative_mathematics:'QUANTITATIVE MATHEMATICS',
+    design_aptitude:'DESIGN APTITUDE'
+};
+
+// ===================== STATE =====================
+var candidateId = '', selectedField = null, activeTestSessionPool = [], globalPointerIndex = 0;
+var totalSecondsRemaining = 180 * 60, trackingIntervalEngine = null;
+var allReviewData = [];
+
+// ===================== CONFETTI =====================
+function launchConfetti() {
+    var container = document.getElementById('confettiContainer');
+    container.innerHTML = '';
+    var colors = ['#7c3aed','#00d4ff','#10b981','#f59e0b','#3b82f6','#ef4444','#06b6d4','#a78bfa','#34d399','#fbbf24'];
+    for (var i = 0; i < 70; i++) {
+        var piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        var size = Math.random() * 8 + 4;
+        piece.style.width = size + 'px';
+        piece.style.height = size + 'px';
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.left = Math.random() * 100 + '%';
+        piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '3px';
+        piece.style.animationDuration = (Math.random() * 3 + 2) + 's';
+        piece.style.animationDelay = (Math.random() * 1.5) + 's';
+        container.appendChild(piece);
+    }
+    setTimeout(function() { container.innerHTML = ''; }, 5500);
+}
+
+// ===================== LOGIN =====================
+function togglePasswordVisibility() {
+    var p = document.getElementById('candidatePassInput');
+    var b = p.nextElementSibling;
+    if (p.type === 'password') { p.type = 'text'; b.innerText = 'Hide'; }
+    else { p.type = 'password'; b.innerText = 'Show'; }
+}
+
+function authenticateUserLogin() {
+    candidateId = document.getElementById('candidateIdInput').value.trim();
+    var pass = document.getElementById('candidatePassInput').value.trim();
+    if (!candidateId || !pass) { alert('Both Roll Number and Password are required.'); return; }
+    if (pass !== 'NUST2026Sep') { alert('Access Denied: Invalid Access Password.'); return; }
+    document.getElementById('instructionsCandidateId').innerText = candidateId;
+    document.getElementById('loginScreenView').style.display = 'none';
+    document.getElementById('instructionsScreenView').style.display = 'flex';
+}
+
+// ===================== SCREEN NAV =====================
+function goToFieldSelect() {
+    document.getElementById('fieldSelectCandidateId').innerText = candidateId;
+    document.getElementById('instructionsScreenView').style.display = 'none';
+    document.getElementById('fieldSelectScreenView').style.display = 'flex';
+}
+
+function goBackToInstructions() {
+    document.getElementById('fieldSelectScreenView').style.display = 'none';
+    document.getElementById('instructionsScreenView').style.display = 'flex';
+}
+
+// ===================== AGGREGATE CALCULATOR =====================
+function openAggregateModal() {
+    document.getElementById('aggregateModalOverlay').style.display = 'flex';
+}
+function closeAggregateModal() {
+    document.getElementById('aggregateModalOverlay').style.display = 'none';
+}
+function closeAggOnBackdrop(e) {
+    if (e.target === document.getElementById('aggregateModalOverlay')) closeAggregateModal();
+}
+function switchAggTab(tab) {
+    document.getElementById('tabFsc').className = 'agg-tab' + (tab === 'fsc' ? ' active' : '');
+    document.getElementById('tabAlevel').className = 'agg-tab' + (tab === 'alevel' ? ' active' : '');
+    document.getElementById('panelFsc').className = 'agg-panel' + (tab === 'fsc' ? ' active' : '');
+    document.getElementById('panelAlevel').className = 'agg-panel' + (tab === 'alevel' ? ' active' : '');
+}
+
+function clearInputErrors(ids) {
+    for (var i = 0; i < ids.length; i++) {
+        var el = document.getElementById(ids[i]);
+        if (el) el.classList.remove('input-error');
+    }
+}
+function setInputError(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('input-error');
+}
+
+function calculateAggregateFsc() {
+    var errEl = document.getElementById('fscError');
+    var resultBox = document.getElementById('fscResultBox');
+    var inputIds = ['fsc_net','fsc_obtained','fsc_total','matric_obtained','matric_total'];
+    clearInputErrors(inputIds);
+    errEl.style.display = 'none';
+    resultBox.classList.remove('show');
+
+    var net = parseFloat(document.getElementById('fsc_net').value);
+    var fscObt = parseFloat(document.getElementById('fsc_obtained').value);
+    var fscTot = parseFloat(document.getElementById('fsc_total').value);
+    var matObt = parseFloat(document.getElementById('matric_obtained').value);
+    var matTot = parseFloat(document.getElementById('matric_total').value);
+
+    var errors = [];
+    if (isNaN(net)) { errors.push('NET score is required.'); setInputError('fsc_net'); }
+    if (isNaN(fscObt)) { errors.push('FSc obtained marks required.'); setInputError('fsc_obtained'); }
+    if (isNaN(fscTot)) { errors.push('FSc total marks required.'); setInputError('fsc_total'); }
+    if (isNaN(matObt)) { errors.push('Matric obtained marks required.'); setInputError('matric_obtained'); }
+    if (isNaN(matTot)) { errors.push('Matric total marks required.'); setInputError('matric_total'); }
+    if (errors.length > 0) { errEl.innerHTML = errors.join('<br>'); errEl.style.display = 'block'; return; }
+
+    if (net < 0 || net > 200) { errors.push('NET score must be between 0 and 200.'); setInputError('fsc_net'); }
+    if (fscTot <= 0) { errors.push('FSc total marks must be greater than 0.'); setInputError('fsc_total'); }
+    if (fscTot > 1200) { errors.push('FSc total marks cannot exceed 1200.'); setInputError('fsc_total'); }
+    if (fscObt < 0) { errors.push('FSc obtained marks cannot be negative.'); setInputError('fsc_obtained'); }
+    if (!isNaN(fscTot) && fscTot > 0 && fscObt > fscTot) { errors.push('FSc obtained (' + fscObt + ') cannot exceed total (' + fscTot + ').'); setInputError('fsc_obtained'); }
+    if (matTot <= 0) { errors.push('Matric total marks must be greater than 0.'); setInputError('matric_total'); }
+    if (matTot > 1200) { errors.push('Matric total marks cannot exceed 1200.'); setInputError('matric_total'); }
+    if (matObt < 0) { errors.push('Matric obtained marks cannot be negative.'); setInputError('matric_obtained'); }
+    if (!isNaN(matTot) && matTot > 0 && matObt > matTot) { errors.push('Matric obtained (' + matObt + ') cannot exceed total (' + matTot + ').'); setInputError('matric_obtained'); }
+    if (errors.length > 0) { errEl.innerHTML = errors.join('<br>'); errEl.style.display = 'block'; return; }
+
+    var netPct = (net / 200) * 100;
+    var fscPct = (fscObt / fscTot) * 100;
+    var matPct = (matObt / matTot) * 100;
+    var netC = 0.75 * netPct;
+    var fscC = 0.15 * fscPct;
+    var matC = 0.10 * matPct;
+    var agg = netC + fscC + matC;
+
+    document.getElementById('fscResultScore').innerText = agg.toFixed(2) + '%';
+    document.getElementById('fscResultBreakdown').innerHTML =
+        '<strong>Breakdown:</strong><br>' +
+        'NET (75%): ' + net + '/200 = ' + netPct.toFixed(2) + '% × 0.75 = <strong>' + netC.toFixed(2) + '</strong><br>' +
+        'FSc (15%): ' + fscObt + '/' + fscTot + ' = ' + fscPct.toFixed(2) + '% × 0.15 = <strong>' + fscC.toFixed(2) + '</strong><br>' +
+        'Matric (10%): ' + matObt + '/' + matTot + ' = ' + matPct.toFixed(2) + '% × 0.10 = <strong>' + matC.toFixed(2) + '</strong><br>' +
+        '<hr style="border:none;border-top:1px dashed rgba(16,185,129,0.3);margin:8px 0;">' +
+        '<strong>Total Aggregate: ' + agg.toFixed(2) + '%</strong>';
+    resultBox.classList.add('show');
+}
+
+function calculateAggregateAlevel() {
+    var errEl = document.getElementById('alevelError');
+    var resultBox = document.getElementById('alevelResultBox');
+    var inputIds = ['al_net','al_obtained','al_total','ol_obtained','ol_total'];
+    clearInputErrors(inputIds);
+    errEl.style.display = 'none';
+    resultBox.classList.remove('show');
+
+    var net = parseFloat(document.getElementById('al_net').value);
+    var alObt = parseFloat(document.getElementById('al_obtained').value);
+    var alTot = parseFloat(document.getElementById('al_total').value);
+    var olObt = parseFloat(document.getElementById('ol_obtained').value);
+    var olTot = parseFloat(document.getElementById('ol_total').value);
+
+    var errors = [];
+    if (isNaN(net)) { errors.push('NET score is required.'); setInputError('al_net'); }
+    if (isNaN(alObt)) { errors.push('A-Level obtained marks required.'); setInputError('al_obtained'); }
+    if (isNaN(alTot)) { errors.push('A-Level total marks required.'); setInputError('al_total'); }
+    if (isNaN(olObt)) { errors.push('O-Level obtained marks required.'); setInputError('ol_obtained'); }
+    if (isNaN(olTot)) { errors.push('O-Level total marks required.'); setInputError('ol_total'); }
+    if (errors.length > 0) { errEl.innerHTML = errors.join('<br>'); errEl.style.display = 'block'; return; }
+
+    if (net < 0 || net > 200) { errors.push('NET score must be between 0 and 200.'); setInputError('al_net'); }
+    if (alTot <= 0) { errors.push('A-Level total marks must be greater than 0.'); setInputError('al_total'); }
+    if (alTot > 1200) { errors.push('A-Level total marks cannot exceed 1200.'); setInputError('al_total'); }
+    if (alObt < 0) { errors.push('A-Level obtained marks cannot be negative.'); setInputError('al_obtained'); }
+    if (!isNaN(alTot) && alTot > 0 && alObt > alTot) { errors.push('A-Level obtained (' + alObt + ') cannot exceed total (' + alTot + ').'); setInputError('al_obtained'); }
+    if (olTot <= 0) { errors.push('O-Level total marks must be greater than 0.'); setInputError('ol_total'); }
+    if (olTot > 1200) { errors.push('O-Level total marks cannot exceed 1200.'); setInputError('ol_total'); }
+    if (olObt < 0) { errors.push('O-Level obtained marks cannot be negative.'); setInputError('ol_obtained'); }
+    if (!isNaN(olTot) && olTot > 0 && olObt > olTot) { errors.push('O-Level obtained (' + olObt + ') cannot exceed total (' + olTot + ').'); setInputError('ol_obtained'); }
+    if (errors.length > 0) { errEl.innerHTML = errors.join('<br>'); errEl.style.display = 'block'; return; }
+
+    var netPct = (net / 200) * 100;
+    var alPct = (alObt / alTot) * 100;
+    var olPct = (olObt / olTot) * 100;
+    var netC = 0.75 * netPct;
+    var alC = 0.15 * alPct;
+    var olC = 0.10 * olPct;
+    var agg = netC + alC + olC;
+
+    document.getElementById('alevelResultScore').innerText = agg.toFixed(2) + '%';
+    document.getElementById('alevelResultBreakdown').innerHTML =
+        '<strong>Breakdown (IBCC Equivalence):</strong><br>' +
+        'NET (75%): ' + net + '/200 = ' + netPct.toFixed(2) + '% × 0.75 = <strong>' + netC.toFixed(2) + '</strong><br>' +
+        'A-Level (15%): ' + alObt + '/' + alTot + ' = ' + alPct.toFixed(2) + '% × 0.15 = <strong>' + alC.toFixed(2) + '</strong><br>' +
+        'O-Level (10%): ' + olObt + '/' + olTot + ' = ' + olPct.toFixed(2) + '% × 0.10 = <strong>' + olC.toFixed(2) + '</strong><br>' +
+        '<hr style="border:none;border-top:1px dashed rgba(16,185,129,0.3);margin:8px 0;">' +
+        '<strong>Total Aggregate: ' + agg.toFixed(2) + '%</strong><br><br>' +
+        '<em style="font-size:10px;color:var(--text-muted);">Use your IBCC equivalence certificate marks for accurate results.</em>';
+    resultBox.classList.add('show');
+}
+
+// ===================== FIELD SELECT =====================
+function selectField(el, val) {
+    var cards = document.querySelectorAll('.field-card');
+    var radios = document.querySelectorAll('.field-card input');
+    for (var i = 0; i < cards.length; i++) cards[i].classList.remove('selected');
+    for (var i = 0; i < radios.length; i++) radios[i].checked = false;
+    el.classList.add('selected');
+    el.querySelector('input').checked = true;
+    selectedField = val;
+}
+
+// ===================== MATH RENDERING =====================
+function wrapMathEnvironments(text) {
+    var envs = ['matrix','pmatrix','bmatrix','Bmatrix','vmatrix','Vmatrix','array','cases',
+                'dcases','rcases','drcases','aligned','gathered','split','smallmatrix','subarray'];
+    var result = text;
+    for (var e = 0; e < envs.length; e++) {
+        var env = envs[e];
+        var regex = new RegExp(
+            '(?<!\\$|\\\\\\()' + '(\\\\begin\\{' + env + '\\})' +
+            '([\\s\\S]*?)' + '(\\\\end\\{' + env + '\\})' + '(?!\\$|\\\\\\))', 'g');
+        result = result.replace(regex, '$$$1$2$3$$');
+    }
+    var specialEnvs = ['align','equation','gather','CD','alignat','flalign','multline'];
+    for (var e = 0; e < specialEnvs.length; e++) {
+        var env = specialEnvs[e];
+        var regex = new RegExp(
+            '(?<!\\$|\\\\\\()' + '(\\\\begin\\{' + env + '\\})' +
+            '([\\s\\S]*?)' + '(\\\\end\\{' + env + '\\})' + '(?!\\$|\\\\\\))', 'g');
+        result = result.replace(regex, '$$$1$2$3$$');
+    }
+    return result;
+}
+
+function renderMathInElementSafe(element) {
+    if (typeof renderMathInElement !== 'function') return;
+    if (element.innerHTML) element.innerHTML = wrapMathEnvironments(element.innerHTML);
+    try {
+        renderMathInElement(element, {
+            delimiters: [
+                {left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false},
+                {left:"\\(",right:"\\)",display:false},{left:"\\[",right:"\\]",display:true},
+                {left:"\\begin{equation}",right:"\\end{equation}",display:true},
+                {left:"\\begin{align}",right:"\\end{align}",display:true},
+                {left:"\\begin{alignat}",right:"\\end{alignat}",display:true},
+                {left:"\\begin{gather}",right:"\\end{gather}",display:true},
+                {left:"\\begin{CD}",right:"\\end{CD}",display:true},
+                {left:"\\begin{flalign}",right:"\\end{flalign}",display:true},
+                {left:"\\begin{multline}",right:"\\end{multline}",display:true}
+            ],
+            throwOnError:false, errorColor:'#ef4444'
+        });
+    } catch(e) { console.warn('KaTeX rendering error:', e); }
+}
+
+// ===================== EXAM START =====================
+function startExam() {
+    if (!selectedField) { alert('Please select your Field / Stream.'); return; }
+    var cfg = FIELD_CONFIG[selectedField];
+    if (typeof QUESTION_BANK === 'undefined') { alert('questions.js missing or corrupted.'); return; }
+    if (!QUESTION_BANK[selectedField]) { alert('No question data for this field in questions.js'); return; }
+    document.getElementById('displayCandidateId').innerText = candidateId;
+    document.getElementById('displayFieldCode').innerText = cfg.code;
+    document.getElementById('streamTitleBar').innerText = cfg.description + ' Mock Portal';
+    document.getElementById('fieldSelectScreenView').style.display = 'none';
+    document.getElementById('examPortalView').style.display = 'block';
+    buildSectionButtons();
+    launchTestEngine();
+}
+
+function buildSectionButtons() {
+    var container = document.getElementById('sectionButtonsContainer');
+    var reviewBtn = container.querySelector('.btn-review');
+    var html = '';
+    var cfg = FIELD_CONFIG[selectedField];
+    var keys = Object.keys(cfg.blueprint);
+    for (var i = 0; i < keys.length; i++) {
+        var sec = keys[i];
+        var lbl = (SECTION_LABELS[sec] || sec).substring(0, 4);
+        html += '<button class="retro-control-btn btn-subject" onclick="switchSubjectCluster(\'' + sec + '\')">' + lbl + '</button>';
+    }
+    reviewBtn.insertAdjacentHTML('afterend', html);
+}
+
+function pullRandomPool(src, limit) {
+    if (!src || !src.length) return [];
+    var c = src.slice().sort(function() { return 0.5 - Math.random(); });
+    while (c.length < limit) c = c.concat(c);
+    return c.slice(0, limit).map(function(item) {
+        var copy = {};
+        for (var k in item) copy[k] = item[k];
+        copy.chosenIndexValue = null;
+        copy.isFlagged = false;
+        copy.isSavedPermanently = false;
+        return copy;
+    });
+}
+
+function launchTestEngine() {
+    activeTestSessionPool = [];
+    var cfg = FIELD_CONFIG[selectedField];
+    var fieldData = QUESTION_BANK[selectedField];
+    var bpOrder = Object.keys(cfg.blueprint);
+    for (var s = 0; s < bpOrder.length; s++) {
+        var sec = bpOrder[s];
+        var bankKey = cfg.bankKeys[sec];
+        if (fieldData[bankKey]) {
+            var qs = pullRandomPool(fieldData[bankKey], cfg.blueprint[sec]);
+            var cnt = 1;
+            for (var q = 0; q < qs.length; q++) {
+                qs[q].innerIndexValue = cnt++;
+                qs[q].sectionKeyName = sec;
+            }
+            activeTestSessionPool = activeTestSessionPool.concat(qs);
+        }
+    }
+    activeTestSessionPool.sort(function(a, b) {
+        var oa = bpOrder.indexOf(a.sectionKeyName), ob = bpOrder.indexOf(b.sectionKeyName);
+        return oa !== ob ? oa - ob : a.innerIndexValue - b.innerIndexValue;
+    });
+    var counts = {};
+    for (var i = 0; i < activeTestSessionPool.length; i++) {
+        var item = activeTestSessionPool[i];
+        if (!counts[item.sectionKeyName]) counts[item.sectionKeyName] = 0;
+        counts[item.sectionKeyName]++;
+        item.innerIndexValue = counts[item.sectionKeyName];
+    }
+    globalPointerIndex = 0;
+    totalSecondsRemaining = 180 * 60;
+    updateTimerDisplay();
+    if (trackingIntervalEngine) clearInterval(trackingIntervalEngine);
+    trackingIntervalEngine = setInterval(function() {
+        if (totalSecondsRemaining <= 0) { clearInterval(trackingIntervalEngine); compileExamResults(); }
+        else { totalSecondsRemaining--; updateTimerDisplay(); }
+    }, 1000);
+    refreshWorkspace();
+    generateNavMatrix();
+}
+
+function updateTimerDisplay() {
+    var h = Math.floor(totalSecondsRemaining / 3600);
+    var m = Math.floor((totalSecondsRemaining % 3600) / 60);
+    var s = totalSecondsRemaining % 60;
+    document.getElementById('timerClockMinutes').innerText =
+        String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+}
+
+function refreshWorkspace() {
+    if (!activeTestSessionPool || activeTestSessionPool.length === 0) return;
+    var q = activeTestSessionPool[globalPointerIndex];
+    var label = SECTION_LABELS[q.sectionKeyName] || q.sectionKeyName.toUpperCase();
+    var cfg = FIELD_CONFIG[selectedField];
+    document.getElementById('currentSubjectHeader').innerHTML = label;
+    document.getElementById('questionNumTracker').innerHTML =
+        'Question No: ' + q.innerIndexValue + ' of ' + cfg.blueprint[q.sectionKeyName] + ' (' + q.sectionKeyName.toUpperCase() + ')';
+    var qBox = document.getElementById('questionTextBox');
+    var html = '';
+    if (q.passage) {
+        html += '<div class="passage-container"><div class="passage-label">Read the following passage carefully:</div>' + q.passage + '</div>';
+    }
+    html += '<div class="question-text">' + q.q + '</div>';
+    if (q.d) {
+        html += '<img class="question-diagram" src="' + q.d + '" alt="Diagram" style="max-width:100%;height:auto;display:block;margin:10px 0;">';
+    }
+    qBox.innerHTML = html;
+    renderMathInElementSafe(qBox);
+    var cont = document.getElementById('optionsRadioGroup');
+    cont.innerHTML = '';
+    for (var idx = 0; idx < q.a.length; idx++) {
+        var row = document.createElement('div');
+        row.className = 'option-row-item' + (q.chosenIndexValue === idx ? ' selected' : '');
+        row.setAttribute('data-opt-index', idx);
+        var span = document.createElement('span');
+        span.className = 'option-text';
+        span.innerHTML = q.a[idx];
+        row.appendChild(span);
+        cont.appendChild(row);
+    }
+    renderMathInElementSafe(cont);
+    var rows = cont.querySelectorAll('.option-row-item');
+    for (var r = 0; r < rows.length; r++) {
+        rows[r].addEventListener('click', function() {
+            q.chosenIndexValue = parseInt(this.getAttribute('data-opt-index'));
+            refreshWorkspace();
+        });
+    }
+    var navBtns = document.querySelectorAll('.nav-square-btn');
+    for (var n = 0; n < navBtns.length; n++) {
+        navBtns[n].classList.remove('active-focus');
+        if (parseInt(navBtns[n].getAttribute('data-sid'), 10) === globalPointerIndex) navBtns[n].classList.add('active-focus');
+    }
+}
+
+function generateNavMatrix() {
+    var grid = document.getElementById('navButtonMatrixGrid');
+    grid.innerHTML = '';
+    if (!activeTestSessionPool.length) return;
+    var cfg = FIELD_CONFIG[selectedField];
+    var keys = Object.keys(cfg.blueprint);
+    for (var k = 0; k < keys.length; k++) {
+        var sec = keys[k];
+        var label = SECTION_LABELS[sec] || sec.toUpperCase();
+        var sq = activeTestSessionPool.filter(function(i) { return i.sectionKeyName === sec; });
+        if (!sq.length) continue;
+        var cols = Math.min(cfg.blueprint[sec], 20);
+        var html = '<div class="nav-section-label"><span>' + label + '</span></div>';
+        html += '<div class="nav-sub-grid" style="grid-template-columns:repeat(' + cols + ',1fr);">';
+        for (var j = 0; j < sq.length; j++) {
+            var gIdx = activeTestSessionPool.indexOf(sq[j]);
+            var cls = 'nav-square-btn';
+            if (sq[j].isSavedPermanently) cls += ' filled';
+            if (sq[j].isFlagged) cls += ' flagged-review';
+            if (gIdx === globalPointerIndex) cls += ' active-focus';
+            html += '<div class="' + cls + '" data-sid="' + gIdx + '" onclick="navigateTo(' + gIdx + ')">' + sq[j].innerIndexValue + '</div>';
+        }
+        html += '</div>';
+        grid.innerHTML += html;
+    }
+}
+
+function navigateTo(gIdx) {
+    if (gIdx >= 0 && gIdx < activeTestSessionPool.length) {
+        globalPointerIndex = gIdx;
+        refreshWorkspace();
+        generateNavMatrix();
+    }
+}
+
+function saveAnswerState() {
+    var q = activeTestSessionPool[globalPointerIndex];
+    if (q.chosenIndexValue !== null) q.isSavedPermanently = true;
+    generateNavMatrix();
+    shiftActiveIndex(1);
+}
+
+function flagQuestionToggle() {
+    activeTestSessionPool[globalPointerIndex].isFlagged = !activeTestSessionPool[globalPointerIndex].isFlagged;
+    generateNavMatrix();
+}
+
+function shiftActiveIndex(step) {
+    var t = globalPointerIndex + step;
+    if (t >= 0 && t < activeTestSessionPool.length) {
+        globalPointerIndex = t;
+        refreshWorkspace();
+        generateNavMatrix();
+    }
+}
+
+function switchSubjectCluster(sec) {
+    for (var i = 0; i < activeTestSessionPool.length; i++) {
+        if (activeTestSessionPool[i].sectionKeyName === sec) {
+            globalPointerIndex = i;
+            refreshWorkspace();
+            generateNavMatrix();
+            return;
+        }
+    }
+}
+
+function triggerSubmitConfirmation() {
+    if (confirm('Do you want to finalise and submit your assessment?')) compileExamResults();
+}
+
+// ===================== RESULTS =====================
+function compileExamResults() {
+    if (trackingIntervalEngine) clearInterval(trackingIntervalEngine);
+    var score = 0, attempted = 0;
+    var cfg = FIELD_CONFIG[selectedField];
+    var stats = {};
+    var keys = Object.keys(cfg.blueprint);
+    for (var k = 0; k < keys.length; k++) stats[keys[k]] = 0;
+    var logs = {};
+    for (var k = 0; k < keys.length; k++) logs[keys[k]] = '';
+    allReviewData = [];
+
+    for (var i = 0; i < activeTestSessionPool.length; i++) {
+        var item = activeTestSessionPool[i];
+        var correct = item.chosenIndexValue !== null && item.chosenIndexValue === item.c;
+        var wasAttempted = item.chosenIndexValue !== null;
+        if (wasAttempted) attempted++;
+        if (correct) { score++; stats[item.sectionKeyName]++; }
+
+        var chosen = wasAttempted ? item.a[item.chosenIndexValue] : 'Unattempted';
+        var right = item.a[item.c];
+        var exp = item.e || 'No explanation provided.';
+        var status = correct ? 'correct' : (wasAttempted ? 'wrong' : 'unattempted');
+        var secLabel = (SECTION_LABELS[item.sectionKeyName] || item.sectionKeyName).toUpperCase();
+        var boxHTML = '';
+
+        if (correct) {
+            boxHTML = '<div class="review-box box-correct" data-status="correct" data-section="' + item.sectionKeyName + '"><p><strong>Q' + item.innerIndexValue + ' (' + secLabel + '):</strong> ' + item.q + '</p><p style="color:var(--accent-green);font-weight:700;margin-top:6px;">✓ Correct</p></div>';
+        } else {
+            boxHTML = '<div class="review-box" data-status="' + status + '" data-section="' + item.sectionKeyName + '"><p><strong>Q' + item.innerIndexValue + ' (' + secLabel + '):</strong> ' + item.q + '</p><p style="color:var(--accent-red);font-weight:600;margin-top:6px;">✗ Your Answer: ' + chosen + '</p><p style="color:var(--accent-green);font-weight:600;">✓ Correct Answer: ' + right + '</p><p style="color:var(--text-muted);margin-top:8px;font-style:italic;background:rgba(0,212,255,0.04);padding:10px;border-left:3px solid var(--accent-cyan);border-radius:6px;font-size:11.5px;"><strong style="color:var(--accent-cyan);">Explanation:</strong> ' + exp + '</p></div>';
+        }
+        allReviewData.push({ html: boxHTML, status: status, section: item.sectionKeyName });
+        logs[item.sectionKeyName] += boxHTML;
+    }
+
+    document.getElementById('totalScoreTarget').innerText = score + ' / ' + cfg.totalMCQs;
+
+    var pct = (score / cfg.totalMCQs) * 100;
+    var gradeText = '', gradeClass = '';
+    if (pct >= 80) { gradeText = '🏆 Excellent Performance'; gradeClass = 'grade-excellent'; }
+    else if (pct >= 60) { gradeText = '✅ Good Performance'; gradeClass = 'grade-good'; }
+    else if (pct >= 40) { gradeText = '📊 Average Performance'; gradeClass = 'grade-average'; }
+    else { gradeText = '📚 Needs Improvement'; gradeClass = 'grade-poor'; }
+    document.getElementById('resultGradeBadge').innerHTML = '<div class="result-grade-badge ' + gradeClass + '">' + gradeText + '</div>';
+
+    var wrong = attempted - score;
+    var unattempted = cfg.totalMCQs - attempted;
+    var statsHTML = '';
+    statsHTML += '<div class="result-stat-card" style="animation-delay:0.1s;"><div class="stat-value" style="color:var(--accent-green);">' + score + '</div><div class="stat-label">Correct</div></div>';
+    statsHTML += '<div class="result-stat-card" style="animation-delay:0.15s;"><div class="stat-value" style="color:var(--accent-red);">' + wrong + '</div><div class="stat-label">Wrong</div></div>';
+    statsHTML += '<div class="result-stat-card" style="animation-delay:0.2s;"><div class="stat-value" style="color:var(--text-muted);">' + unattempted + '</div><div class="stat-label">Unattempted</div></div>';
+    statsHTML += '<div class="result-stat-card" style="animation-delay:0.25s;"><div class="stat-value" style="color:var(--accent-cyan);">' + pct.toFixed(1) + '%</div><div class="stat-label">Percentage</div></div>';
+    document.getElementById('resultStatsGrid').innerHTML = statsHTML;
+
+    var bd = '<strong style="color:var(--text-primary);">Subject Breakdown — ' + cfg.label + '</strong><br><br>';
+    for (var k = 0; k < keys.length; k++) {
+        var sec = keys[k];
+        var secPct = ((stats[sec] / cfg.blueprint[sec]) * 100).toFixed(1);
+        bd += '<span style="color:var(--accent-cyan);">' + (SECTION_LABELS[sec] || sec.toUpperCase()) + ':</span> <strong style="color:var(--text-primary);">' + stats[sec] + ' / ' + cfg.blueprint[sec] + '</strong> <span style="color:var(--text-muted);">(' + secPct + '%)</span><br>';
+    }
+    document.getElementById('subjectScoreBreakdownBox').innerHTML = bd;
+
+    var reviewHTML = '<h3 style="color:var(--accent-cyan);margin-top:20px;font-size:15px;text-align:center;font-weight:800;">Comprehensive Test Evaluation</h3>';
+    for (var k = 0; k < keys.length; k++) {
+        var sec = keys[k];
+        var lbl = SECTION_LABELS[sec] || sec.toUpperCase();
+        reviewHTML += '<div class="review-header">' + lbl + ' — ' + stats[sec] + '/' + cfg.blueprint[sec] + '</div>' +
+            (logs[sec] || '<p style="padding:10px;color:var(--text-muted);font-size:12px;">No questions in this section.</p>');
+    }
+    document.getElementById('wrongQuestionsReviewPanel').innerHTML = reviewHTML;
+    renderMathInElementSafe(document.getElementById('wrongQuestionsReviewPanel'));
+    renderMathInElementSafe(document.getElementById('subjectScoreBreakdownBox'));
+
+    document.getElementById('reportCardModalOverlay').style.display = 'flex';
+    if (pct >= 60) launchConfetti();
+}
+
+// ===================== REVIEW FILTER =====================
+function filterReview(type, btn) {
+    var btns = document.querySelectorAll('.review-filter-btn');
+    for (var i = 0; i < btns.length; i++) btns[i].classList.remove('active');
+    btn.classList.add('active');
+    var boxes = document.getElementById('wrongQuestionsReviewPanel').querySelectorAll('.review-box');
+    for (var i = 0; i < boxes.length; i++) {
+        var status = boxes[i].getAttribute('data-status');
+        boxes[i].style.display = (type === 'all' || status === type) ? '' : 'none';
+    }
+}
+</script>
+</body>
+</html>
